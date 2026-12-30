@@ -1,7 +1,6 @@
-//! Where the app keeps things: the XDG folders on Linux; on macOS, the Mac app's own
-//! (`~/Movies/Studio Recorder`, `~/Library/Application Support/Studio Recorder`), so both
-//! editors see the same projects, presets and music; on Windows, the Videos folder and
-//! `%APPDATA%\ScreenShark`.
+//! Where the app keeps things: the XDG folders on Linux; `~/Movies/ScreenShark` and
+//! `~/Library/Application Support/ScreenShark` on macOS; on Windows, the Videos folder and
+//! `%APPDATA%\ScreenShark`. All were named otherwise once (see [`BEFORE`]).
 
 use std::path::PathBuf;
 
@@ -15,15 +14,45 @@ fn home() -> PathBuf {
     std::env::var_os("USERPROFILE").map_or_else(|| PathBuf::from("."), PathBuf::from)
 }
 
-/// The app's folder in `parent`: "Screen Shark", as it was first named, where there is one.
-#[cfg(any(windows, target_os = "linux", test))]
+/// The name of the app's folders before: the first Mac app's, which this one took over.
+#[cfg(target_os = "macos")]
+const BEFORE: &str = "Studio Recorder";
+/// The name of the app's folders before.
+#[cfg(not(target_os = "macos"))]
+const BEFORE: &str = "Screen Shark";
+
+/// The app's folder in `parent`: the one of its earlier name, where there's only that.
 fn named(parent: PathBuf) -> PathBuf {
-    let (now, before) = (parent.join("ScreenShark"), parent.join("Screen Shark"));
+    let (now, before) = (parent.join("ScreenShark"), parent.join(BEFORE));
     if !now.exists() && before.is_dir() {
         before
     } else {
         now
     }
+}
+
+/// Gives the app's folders in the home folder its present name. For the app to call as it
+/// starts, before anything reads them, and with no editor open (it has a project's path).
+#[cfg(target_os = "macos")]
+pub fn rename_folders() {
+    for parent in [
+        home().join("Movies"),
+        home().join("Library").join("Application Support"),
+    ] {
+        if let Err(e) = rename_in(&parent) {
+            // Still used under its earlier name.
+            eprintln!("Couldn't rename {}: {e}", parent.join(BEFORE).display());
+        }
+    }
+}
+
+#[cfg(any(target_os = "macos", test))]
+fn rename_in(parent: &std::path::Path) -> std::io::Result<()> {
+    let (now, before) = (parent.join("ScreenShark"), parent.join(BEFORE));
+    if now.exists() || !before.is_dir() {
+        return Ok(());
+    }
+    std::fs::rename(before, now)
 }
 
 /// `%APPDATA%\ScreenShark` (roaming, as settings are).
@@ -47,7 +76,7 @@ fn xdg(var: &str, fallback: &[&str]) -> PathBuf {
 }
 
 /// The projects folder: `$OSC_PROJECTS`, else the one chosen in Settings, else
-/// `~/Videos/ScreenShark` (`~/Movies/Studio Recorder` on macOS).
+/// `~/Videos/ScreenShark` (`~/Movies/ScreenShark` on macOS).
 pub fn projects() -> PathBuf {
     if let Some(dir) = std::env::var_os("OSC_PROJECTS") {
         return PathBuf::from(dir);
@@ -65,7 +94,7 @@ pub fn default_projects() -> PathBuf {
 
 #[cfg(target_os = "macos")]
 pub fn default_projects() -> PathBuf {
-    home().join("Movies").join("Studio Recorder")
+    named(home().join("Movies"))
 }
 
 #[cfg(windows)]
@@ -75,10 +104,7 @@ pub fn default_projects() -> PathBuf {
 
 #[cfg(target_os = "macos")]
 fn app_support() -> PathBuf {
-    home()
-        .join("Library")
-        .join("Application Support")
-        .join("Studio Recorder")
+    named(home().join("Library").join("Application Support"))
 }
 
 /// Where the running app listens for agents (`screenshark-cli`'s recording tools): a socket
@@ -205,14 +231,30 @@ mod tests {
     use super::*;
 
     #[test]
-    fn keeps_the_folder_of_the_first_name() {
+    fn folders_of_the_earlier_name() {
         let parent = std::env::temp_dir().join(format!("osc-paths-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&parent);
-        assert_eq!(named(parent.clone()), parent.join("ScreenShark"));
-        std::fs::create_dir_all(parent.join("Screen Shark")).unwrap();
-        assert_eq!(named(parent.clone()), parent.join("Screen Shark"));
-        std::fs::create_dir_all(parent.join("ScreenShark")).unwrap();
-        assert_eq!(named(parent.clone()), parent.join("ScreenShark"));
+        let (now, before) = (parent.join("ScreenShark"), parent.join(BEFORE));
+        // None yet: nothing to rename.
+        assert_eq!(named(parent.clone()), now);
+        rename_in(&parent).unwrap();
+        assert!(!now.exists());
+        // Used until it's renamed, then with what it holds.
+        std::fs::create_dir_all(before.join("Demo.studiorec")).unwrap();
+        std::fs::write(before.join("Demo.studiorec/a"), "x").unwrap();
+        assert_eq!(named(parent.clone()), before);
+        rename_in(&parent).unwrap();
+        assert_eq!(named(parent.clone()), now);
+        assert!(!before.exists());
+        assert_eq!(
+            std::fs::read_to_string(now.join("Demo.studiorec/a")).unwrap(),
+            "x"
+        );
+        // Both: neither is touched.
+        std::fs::create_dir_all(before.join("Other")).unwrap();
+        rename_in(&parent).unwrap();
+        assert!(before.join("Other").exists() && now.join("Demo.studiorec/a").exists());
+        assert_eq!(named(parent.clone()), now);
         std::fs::remove_dir_all(&parent).unwrap();
     }
 }

@@ -8,10 +8,12 @@ use block2::RcBlock;
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
 use objc2_app_kit::NSScreen;
+use objc2_core_foundation::{CFArray, CFString};
 use objc2_core_graphics::{
     CGDirectDisplayID, CGDisplayCopyDisplayMode, CGDisplayIsBuiltin, CGDisplayMode,
+    CGWindowListCopyWindowInfo, CGWindowListOption, kCGWindowAlpha, kCGWindowNumber,
 };
-use objc2_foundation::{NSError, NSNumber, NSString};
+use objc2_foundation::{NSArray, NSDictionary, NSError, NSNumber, NSString};
 use objc2_screen_capture_kit::{SCDisplay, SCShareableContent, SCWindow};
 use screenshark_core::Rect;
 
@@ -184,11 +186,51 @@ pub fn windows() -> Result<Vec<Window>, CaptureError> {
     let content = shareable(true)?;
     let own = std::process::id() as i32;
     // SAFETY: plain property reads.
-    Ok(unsafe { content.windows() }
+    let windows = unsafe { content.windows() }
         .iter()
         .filter_map(|w| unsafe { window(&w) })
         .filter(|w| w.pid != own && w.frame.w > 80.0 && w.frame.h > 60.0)
-        .collect())
+        .collect();
+    Ok(match front_to_back() {
+        Some(order) => ordered(windows, &order),
+        None => windows,
+    })
+}
+
+/// `windows` in the order of `ids`, without those that aren't in it.
+fn ordered(windows: Vec<Window>, ids: &[u32]) -> Vec<Window> {
+    let mut placed: Vec<(usize, Window)> = windows
+        .into_iter()
+        .filter_map(|w| Some((ids.iter().position(|id| *id == w.id)?, w)))
+        .collect();
+    placed.sort_by_key(|(at, _)| *at);
+    placed.into_iter().map(|(_, w)| w).collect()
+}
+
+/// The ids of the windows on screen, front to back, less the wholly transparent ones.
+/// ScreenCaptureKit promises no order for its windows; the window server's list has one.
+fn front_to_back() -> Option<Vec<u32>> {
+    let list = CGWindowListCopyWindowInfo(
+        CGWindowListOption::OptionOnScreenOnly | CGWindowListOption::ExcludeDesktopElements,
+        0,
+    )?;
+    // SAFETY: the list holds CFDictionaries, toll-free bridged, whose documented keys map to
+    // numbers.
+    unsafe {
+        let list: &CFArray = &list;
+        let array = &*(list as *const CFArray).cast::<NSArray<NSDictionary>>();
+        let number = |info: &NSDictionary, key: &'static CFString| {
+            info.objectForKey(&*(key as *const CFString).cast::<NSString>())
+                .and_then(|n| n.downcast::<NSNumber>().ok())
+        };
+        Some(
+            array
+                .iter()
+                .filter(|w| number(w, kCGWindowAlpha).is_none_or(|a| a.doubleValue() > 0.0))
+                .filter_map(|w| Some(number(&w, kCGWindowNumber)?.unsignedIntValue()))
+                .collect(),
+        )
+    }
 }
 
 /// SAFETY: `w` is a live SCWindow.
@@ -294,4 +336,27 @@ pub fn audio_apps() -> Result<Vec<(String, String)>, CaptureError> {
     let mut seen = std::collections::HashSet::new();
     apps.retain(|(id, _)| seen.insert(id.clone()));
     Ok(apps)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn windows_go_front_to_back() {
+        let window = |id| Window {
+            id,
+            title: String::new(),
+            app: String::new(),
+            bundle_id: None,
+            pid: 1,
+            frame: Rect::new(0.0, 0.0, 100.0, 100.0),
+        };
+        // 9 isn't on screen.
+        let sorted = ordered(
+            vec![window(1), window(9), window(2), window(3)],
+            &[3, 7, 1, 2],
+        );
+        assert_eq!(sorted.iter().map(|w| w.id).collect::<Vec<_>>(), [3, 1, 2]);
+    }
 }
