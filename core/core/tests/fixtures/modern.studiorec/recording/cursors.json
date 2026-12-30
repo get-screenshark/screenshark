@@ -1,0 +1,41 @@
+[
+  {
+    "file" : "cursor-0.png",
+    "hotspot" : [
+      5,
+      5
+    ],
+    "id" : 0,
+    "size" : [
+      28,
+      40
+    ],
+    "visibleHeight01" : 0.485
+  },
+  {
+    "file" : "cursor-1.png",
+    "hotspot" : [
+      12,
+      11
+    ],
+    "id" : 1,
+    "size" : [
+      23,
+      22
+    ],
+    "visibleHeight01" : 0.8545454545454545
+  },
+  {
+    "file" : "cursor-2.png",
+    "hotspot" : [
+      12,
+      8
+    ],
+    "id" : 2,
+    "size" : [
+      32,
+      32
+    ],
+    "visibleHeight01" : 0.6875
+  }
+]

@@ -1,0 +1,74 @@
+# Builds and tests on macOS, Windows and Linux, and checks the dependencies' licenses.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Tools
+        run: |
+          brew install ffmpeg@8 cmake
+          echo "PKG_CONFIG_PATH=$(brew --prefix)/opt/ffmpeg@8/lib/pkgconfig" >> "$GITHUB_ENV"
+      - run: cargo build --locked -p screenshark-agent
+      - run: cargo test --locked --workspace --exclude screenshark-capture-linux --exclude screenshark-capture-windows
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: FFmpeg
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip -OutFile ffmpeg.zip
+          Expand-Archive ffmpeg.zip -DestinationPath "$env:RUNNER_TEMP"
+          $dir = (Get-ChildItem "$env:RUNNER_TEMP" -Directory -Filter 'ffmpeg-n8.1*' | Select-Object -First 1).FullName
+          "FFMPEG_DIR=$dir" | Out-File -FilePath $env:GITHUB_ENV -Append
+      - run: cargo build --locked -p screenshark-agent -p screenshark-capture-windows
+
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config clang cmake libpipewire-0.3-dev \
+              libavcodec-dev libavformat-dev libavutil-dev libavfilter-dev libavdevice-dev \
+              libswscale-dev libswresample-dev libwayland-dev libxkbcommon-dev
+      - run: cargo build --locked -p screenshark-agent
+      - run: cargo test --locked -p screenshark-core -p screenshark-project -p screenshark-capture
+      - name: The command line works
+        run: |
+          target/debug/screenshark-cli help
+          target/debug/screenshark-cli tools > /dev/null
+      - name: The command line has no UI toolkit in it
+        run: |
+          if cargo tree -p screenshark-agent -e normal | grep -E '\biced'; then
+            echo "screenshark-agent must not depend on a UI toolkit" >&2
+            exit 1
+          fi
+
+  licenses:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check licenses sources bans

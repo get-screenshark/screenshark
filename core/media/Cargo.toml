@@ -1,0 +1,18 @@
+[package]
+name = "screenshark-media"
+version.workspace = true
+edition.workspace = true
+description = "Export pipeline for ScreenShark: decode, composite, encode"
+license.workspace = true
+publish = false
+repository.workspace = true
+
+[lib]
+name = "screenshark_media"
+
+[dependencies]
+screenshark-core = { path = "../core" }
+screenshark-render = { path = "../render" }
+screenshark-raster = { path = "../raster" }
+signalsmith-stretch = "0.1"
+realfft = "3"

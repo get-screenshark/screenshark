@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Third-party licenses</title>
+<h1>Third-party licenses</h1>
+<p>The libraries built into screenshark-cli, and their licenses. FFmpeg's is in FFmpeg.txt.</p>
+{{#each licenses}}
+<h2>{{name}}</h2>
+<ul>{{#each used_by}}<li><a href="{{#if crate.repository}}{{crate.repository}}{{else}}https://crates.io/crates/{{crate.name}}{{/if}}">{{crate.name}} {{crate.version}}</a></li>{{/each}}</ul>
+<pre>{{text}}</pre>
+{{/each}}

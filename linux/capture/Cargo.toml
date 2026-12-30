@@ -1,0 +1,26 @@
+[package]
+name = "screenshark-capture-linux"
+version.workspace = true
+edition.workspace = true
+description = "Recording on Linux: screen-cast portal, PipeWire video and audio, input devices"
+license.workspace = true
+publish = false
+repository.workspace = true
+
+[lib]
+name = "screenshark_capture_linux"
+
+[dependencies]
+screenshark-core = { path = "../../core/core" }
+screenshark-capture = { path = "../../core/capture" }
+screenshark-raster = { path = "../../core/raster" }
+screenshark-media = { path = "../../core/media" }
+screenshark-media-ffmpeg = { path = "../../core/media-ffmpeg" }
+ashpd = { version = "0.13", default-features = false, features = ["async-io", "screencast", "global_shortcuts", "camera", "inhibit"] }
+pipewire = "0.10"
+pollster = "0.4"
+evdev = "0.13"
+v4l = { version = "0.14", default-features = false, features = ["v4l2"] }
+zune-jpeg = "0.5"
+xkbcommon-dl = "0.4"
+futures-util = { version = "0.3", default-features = false }

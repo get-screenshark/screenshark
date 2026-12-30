@@ -1,0 +1,24 @@
+[package]
+name = "screenshark-agent"
+version.workspace = true
+edition.workspace = true
+description = "ScreenShark for AI agents: a command line and an MCP server to record, edit, export and share"
+license.workspace = true
+publish = false
+repository.workspace = true
+
+# `screenshark-cli <tool> --arg value…`, `screenshark-cli mcp` (an MCP server on stdio).
+[[bin]]
+name = "screenshark-cli"
+path = "src/main.rs"
+
+[dependencies]
+screenshark-core = { path = "../core/core" }
+screenshark-project = { path = "../core/project" }
+screenshark-raster = { path = "../core/raster" }
+screenshark-recorder = { path = "../core/recorder" }
+screenshark-transcribe = { path = "../core/transcribe" }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+base64 = "0.22"

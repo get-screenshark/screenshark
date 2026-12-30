@@ -1,0 +1,181 @@
+{
+  "cameraLayouts" : [
+
+  ],
+  "captions" : [
+
+  ],
+  "clips" : [
+    {
+      "disableSmoothing" : false,
+      "end" : 11.619314125004166,
+      "hideCursor" : false,
+      "id" : "B301CA4C-AC3B-4BEA-98D0-5A27A831CD24",
+      "speed" : 1,
+      "start" : 0,
+      "systemVolume" : 1,
+      "volume" : 1
+    }
+  ],
+  "createdAt" : "2026-10-15T16:23:38Z",
+  "id" : "8E663EB8-70DE-4B30-B757-16BA9E676253",
+  "masks" : [
+
+  ],
+  "name" : "Firefox 2026-10-15 at 21.53.38",
+  "style" : {
+    "aspect" : "auto",
+    "audio" : {
+      "micPreset" : "standard",
+      "musicVolume" : 0.05,
+      "muteMicrophone" : false,
+      "muteMusic" : false,
+      "muteSystem" : false
+    },
+    "background" : {
+      "wallpaper" : {
+        "_0" : "Aurora"
+      }
+    },
+    "backgroundBlur" : 0,
+    "border" : {
+      "color" : {
+        "a" : 1,
+        "b" : 0.5333333333333333,
+        "g" : 0.5333333333333333,
+        "r" : 0.5333333333333333
+      },
+      "isVisible" : false,
+      "opacity" : 0.25,
+      "origin" : [
+        0.5,
+        0.5
+      ],
+      "size" : 4
+    },
+    "camera" : {
+      "aspect" : "square",
+      "cutout" : {
+        "edgeInset" : 0,
+        "size" : 0.5,
+        "softness" : 0.2,
+        "x" : 1,
+        "zoomedScale" : 0.8
+      },
+      "defaultLayout" : "bubble",
+      "faceTracking" : true,
+      "hideDuringSilence" : 0,
+      "isVisible" : true,
+      "look" : "none",
+      "lutIntensity" : 1,
+      "mirror" : false,
+      "position" : [
+        1,
+        1
+      ],
+      "roundness" : 0.5,
+      "sharpen" : 0,
+      "size" : 0.35,
+      "split" : {
+        "direction" : "auto",
+        "flip" : false,
+        "padded" : true
+      },
+      "zoomedScale" : 0.8
+    },
+    "captions" : {
+      "entrance" : "fade",
+      "font" : "sans",
+      "growth" : "entireLine",
+      "isVisible" : false,
+      "locale" : "en-US",
+      "position" : [
+        0.5,
+        1
+      ],
+      "reveal" : "line",
+      "showSoundLabels" : false,
+      "size" : 0.05,
+      "theme" : "dark"
+    },
+    "cornerRadius" : 16,
+    "cursor" : {
+      "alwaysPointer" : false,
+      "baseRotation" : 0,
+      "clickEffect" : "none",
+      "clickSound" : "none",
+      "clickVolume" : 0.25,
+      "hideWhenIdle" : false,
+      "idleDelay" : 2,
+      "isVisible" : true,
+      "loopBeforeEnd" : 0,
+      "optimizeCursorChanges" : true,
+      "rotationMode" : "tilt",
+      "shakeThreshold" : 500,
+      "size" : 48,
+      "smoothing" : true,
+      "spring" : {
+        "damping" : 12,
+        "mass" : 1.5,
+        "stiffness" : 125
+      },
+      "stopMovementAtEnd" : 0,
+      "theme" : "recorded",
+      "tiltAmount" : 0.5
+    },
+    "device" : {
+      "isEnabled" : false
+    },
+    "inset" : 0,
+    "keystrokes" : {
+      "isVisible" : false,
+      "showSingleKeys" : false,
+      "size" : 0.1
+    },
+    "padding" : 0.1,
+    "shadow" : 0.3,
+    "shadowAngle" : 45,
+    "shadowBlur" : 20,
+    "shadowDistance" : 25,
+    "shadowMode" : "directional",
+    "zoom" : {
+      "autoZoom" : true,
+      "avoidEmptyArea" : false,
+      "motionBlur" : 1,
+      "spring" : {
+        "damping" : 12,
+        "mass" : 1.5,
+        "stiffness" : 125
+      },
+      "startEarly" : false
+    }
+  },
+  "texts" : [
+
+  ],
+  "transcript" : [
+
+  ],
+  "updatedAt" : "2026-10-15T16:23:38Z",
+  "voiceovers" : [
+
+  ],
+  "zooms" : [
+    {
+      "end" : 8.378,
+      "id" : "64C9321E-E22C-4257-80E1-63AE286C3F90",
+      "isAuto" : true,
+      "isEnabled" : true,
+      "isInstant" : false,
+      "loupeRadius" : 0.35,
+      "mode" : {
+        "followCursor" : {
+
+        }
+      },
+      "presentation" : "classic",
+      "scale" : 2,
+      "start" : 3.8449999999999998
+    }
+  ]
+}

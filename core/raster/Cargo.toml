@@ -1,0 +1,17 @@
+[package]
+name = "screenshark-raster"
+version.workspace = true
+edition.workspace = true
+description = "CPU drawing of the compositor's images: backgrounds, cursors, text, device art, looks"
+license.workspace = true
+publish = false
+repository.workspace = true
+
+[lib]
+name = "screenshark_raster"
+
+[dependencies]
+screenshark-core = { path = "../core" }
+tiny-skia = "0.12"
+cosmic-text = "0.19"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }

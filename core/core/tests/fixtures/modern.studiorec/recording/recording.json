@@ -1,0 +1,29 @@
+{
+  "cameraFile" : "camera.mov",
+  "captureRect" : [
+    [
+      0,
+      33
+    ],
+    [
+      1470,
+      862
+    ]
+  ],
+  "createdAt" : "2026-10-15T16:23:38Z",
+  "cursorsFile" : "cursors.json",
+  "duration" : 11.619314125004166,
+  "eventsFile" : "events.json",
+  "focusTracked" : true,
+  "frameRate" : 60,
+  "microphoneFile" : "microphone.m4a",
+  "pointScale" : 2,
+  "screenFile" : "screen.mov",
+  "screenSize" : [
+    2940,
+    1724
+  ],
+  "sourceName" : "Firefox",
+  "version" : 1,
+  "windowID" : 961
+}

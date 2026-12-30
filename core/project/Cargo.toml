@@ -1,0 +1,38 @@
+[package]
+name = "screenshark-project"
+version.workspace = true
+edition.workspace = true
+description = "ScreenShark projects without a window: where they live, settings, rendering frames, export, sharing and the account to share with"
+license.workspace = true
+publish = false
+repository.workspace = true
+
+[lib]
+name = "screenshark_project"
+
+[dependencies]
+screenshark-core = { path = "../core" }
+screenshark-media = { path = "../media" }
+screenshark-media-ffmpeg = { path = "../media-ffmpeg" }
+screenshark-raster = { path = "../raster" }
+screenshark-render = { path = "../render" }
+screenshark-transcribe = { path = "../transcribe" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+# Export and sharing run on a thread and report progress as a `Straw` (what iced runs as a
+# task, without depending on iced), or block (`*_blocking`) for the command line.
+sipper = "0.2"
+tokio = { version = "1", features = ["rt", "sync"] }
+# Sharing's thumbnail.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+# The API over HTTPS (sharing, signing in), the token in the system's keychain, and the
+# sign-in's random verifier and its hash.
+ureq = { version = "3", features = ["json"] }
+keyring = "4"
+sha2 = "0.10"
+getrandom = "0.3"
+
+# Copying an export to the clipboard as a file.
+[target.'cfg(windows)'.dependencies]
+screenshark-capture-windows = { path = "../../windows/capture" }

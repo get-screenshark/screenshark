@@ -1,0 +1,22 @@
+[package]
+name = "screenshark-capture"
+version.workspace = true
+edition.workspace = true
+description = "Platform-independent recording: clock, input events, cursor library, audio tracks, crash recovery"
+license.workspace = true
+publish = false
+repository.workspace = true
+
+[lib]
+name = "screenshark_capture"
+
+[dependencies]
+screenshark-core = { path = "../core" }
+image = { version = "0.25", default-features = false, features = ["png"] }
+screenshark-raster = { path = "../raster" }
+screenshark-media = { path = "../media" }
+screenshark-media-ffmpeg = { path = "../media-ffmpeg" }
+jiff = "0.2"
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["time"] }

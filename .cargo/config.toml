@@ -1,0 +1,22 @@
+# The C and C++ the build compiles (whisper.cpp, through whisper-rs-sys) targets a fixed CPU
+# baseline, not the machine doing the build: by default ggml builds with -march=native, so a
+# release built on one machine (a CI runner, or an AVX-512 laptop) would crash with "illegal
+# instruction" on users' computers without the same CPU features.
+
+[env]
+# Set, ggml leaves out -march=native (GGML_NATIVE defaults to OFF; the reproducible-builds
+# convention). Its value doesn't matter here.
+SOURCE_DATE_EPOCH = "1700000000"
+
+# The baseline per target, which ggml's code paths follow (__AVX2__, __FMA__, __F16C__, …).
+# x86_64: AVX2/FMA/F16C, as on every Intel CPU since Haswell (2013), every Mac that runs
+# macOS 15, and nearly every PC in use.
+CFLAGS_x86_64_apple_darwin = "-mavx2 -mfma -mf16c"
+CXXFLAGS_x86_64_apple_darwin = "-mavx2 -mfma -mf16c"
+CFLAGS_x86_64_unknown_linux_gnu = "-mavx2 -mfma -mf16c"
+CXXFLAGS_x86_64_unknown_linux_gnu = "-mavx2 -mfma -mf16c"
+CFLAGS_x86_64_pc_windows_msvc = "/arch:AVX2"
+CXXFLAGS_x86_64_pc_windows_msvc = "/arch:AVX2"
+# Apple Silicon: the M1 (what an M3-built release may otherwise assume, an M1 may lack).
+CFLAGS_aarch64_apple_darwin = "-mcpu=apple-m1"
+CXXFLAGS_aarch64_apple_darwin = "-mcpu=apple-m1"

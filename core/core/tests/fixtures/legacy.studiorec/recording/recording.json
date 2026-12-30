@@ -1,0 +1,27 @@
+{
+  "captureRect" : [
+    [
+      0,
+      0
+    ],
+    [
+      1470,
+      956
+    ]
+  ],
+  "createdAt" : "2026-10-14T18:52:30Z",
+  "cursorsFile" : "cursors.json",
+  "displayID" : 1,
+  "duration" : 10.109247749998758,
+  "eventsFile" : "events.json",
+  "frameRate" : 60,
+  "microphoneFile" : "microphone.m4a",
+  "pointScale" : 2,
+  "screenFile" : "screen.mov",
+  "screenSize" : [
+    2940,
+    1912
+  ],
+  "sourceName" : "Built-in Retina Display",
+  "version" : 1
+}

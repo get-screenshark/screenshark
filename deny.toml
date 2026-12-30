@@ -1,0 +1,38 @@
+# `cargo deny check`: dependencies' licenses must allow use in a BUSL-1.1 program (so no GPL or
+# AGPL), and any security advisory against them fails the build (CI runs it).
+
+[graph]
+all-features = true
+
+[licenses]
+# The licenses in use, all fine in a BUSL-1.1 program. A new one fails CI until it's checked
+# and added here.
+allow = [
+    "BUSL-1.1", # ours
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "0BSD",
+    "Unlicense",
+    "Unicode-3.0",
+    "MPL-2.0",
+    "CDLA-Permissive-2.0",
+    "WTFPL",
+]
+confidence-threshold = 0.9
+
+[advisories]
+ignore = []
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

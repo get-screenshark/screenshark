@@ -1,0 +1,17 @@
+[package]
+name = "screenshark-render"
+version.workspace = true
+edition.workspace = true
+description = "GPU compositor for ScreenShark frame descriptions"
+license.workspace = true
+publish = false
+repository.workspace = true
+
+[lib]
+name = "screenshark_render"
+
+[dependencies]
+screenshark-core = { path = "../core" }
+wgpu = "30"
+pollster = "1"
+bytemuck = { version = "1", features = ["derive"] }

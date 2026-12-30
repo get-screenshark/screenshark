@@ -1,0 +1,24 @@
+[package]
+name = "screenshark-transcribe"
+version.workspace = true
+edition.workspace = true
+description = "Speech recognition for captions and transcripts (Whisper, through whisper.cpp)"
+license.workspace = true
+publish = false
+repository.workspace = true
+
+[lib]
+name = "screenshark_transcribe"
+
+[dependencies]
+screenshark-core = { path = "../core" }
+screenshark-media = { path = "../media" }
+screenshark-media-ffmpeg = { path = "../media-ffmpeg" }
+ureq = "3"
+
+# Metal on macOS; the CPU elsewhere for now (Vulkan is a feature away).
+[target.'cfg(target_os = "macos")'.dependencies]
+whisper-rs = { version = "0.16", features = ["metal"] }
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+whisper-rs = "0.16"

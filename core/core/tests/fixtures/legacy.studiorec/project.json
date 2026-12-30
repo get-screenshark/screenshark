@@ -1,0 +1,114 @@
+{
+  "cameraLayouts" : [
+
+  ],
+  "captions" : [
+
+  ],
+  "clips" : [
+    {
+      "end" : 10.109247749998758,
+      "hideCursor" : false,
+      "id" : "7F39E50F-23AC-4B55-951E-3B2D39D5DBD3",
+      "speed" : 1,
+      "start" : 0,
+      "volume" : 1
+    }
+  ],
+  "createdAt" : "2026-10-14T18:52:30Z",
+  "id" : "3367FB93-AE7E-4CB4-BCA1-50D4FF77C170",
+  "masks" : [
+
+  ],
+  "name" : "Built-in Retina Display 2026-10-15 at 00.22.30",
+  "style" : {
+    "aspect" : "auto",
+    "audio" : {
+      "microphoneVolume" : 1,
+      "musicVolume" : 0.15,
+      "muteMicrophone" : false,
+      "muteSystem" : false,
+      "normalize" : true,
+      "reduceNoise" : true,
+      "systemVolume" : 0.8
+    },
+    "background" : {
+      "wallpaper" : {
+        "_0" : "Ocean"
+      }
+    },
+    "backgroundBlur" : 0,
+    "camera" : {
+      "corner" : "bottomRight",
+      "isVisible" : true,
+      "mirror" : true,
+      "roundness" : 1,
+      "shadow" : 0.5,
+      "shrinkWhenZoomed" : true,
+      "size" : 0.24
+    },
+    "captions" : {
+      "isVisible" : false,
+      "locale" : "en-US",
+      "position" : "bottom",
+      "size" : 0.045
+    },
+    "cornerRadius" : 0.018,
+    "cursor" : {
+      "clickEffect" : "ripple",
+      "clickSound" : false,
+      "hideWhenIdle" : true,
+      "idleDelay" : 2.5,
+      "isVisible" : true,
+      "motionBlur" : 0.5,
+      "removeShake" : true,
+      "rotateWithMotion" : true,
+      "size" : 1.6,
+      "smoothing" : true,
+      "spring" : {
+        "damping" : 70,
+        "mass" : 3,
+        "stiffness" : 470
+      },
+      "theme" : "recorded"
+    },
+    "inset" : 0,
+    "keystrokes" : {
+      "isVisible" : false,
+      "onlyShortcuts" : true,
+      "position" : "bottom",
+      "size" : 0.045
+    },
+    "padding" : 0.08,
+    "shadow" : 0.6,
+    "zoom" : {
+      "autoZoom" : true,
+      "deadZone" : 0.25,
+      "defaultScale" : 2,
+      "feel" : "mellow",
+      "motionBlur" : 0.6
+    }
+  },
+  "texts" : [
+
+  ],
+  "updatedAt" : "2026-10-14T19:04:05Z",
+  "zooms" : [
+    {
+      "end" : 9.709247749998758,
+      "id" : "7A92369D-ACE1-4269-941F-26820B452C7D",
+      "isAuto" : true,
+      "isEnabled" : true,
+      "mode" : {
+        "manual" : {
+          "_0" : [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "scale" : 2,
+      "start" : 0.4294321249995846
+    }
+  ]
+}

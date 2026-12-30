@@ -1,0 +1,50 @@
+[
+  {
+    "file" : "cursor-0.png",
+    "hotspot" : [
+      5,
+      5
+    ],
+    "id" : 0,
+    "size" : [
+      28,
+      40
+    ]
+  },
+  {
+    "file" : "cursor-1.png",
+    "hotspot" : [
+      12,
+      9
+    ],
+    "id" : 1,
+    "size" : [
+      24,
+      18
+    ]
+  },
+  {
+    "file" : "cursor-2.png",
+    "hotspot" : [
+      12,
+      11
+    ],
+    "id" : 2,
+    "size" : [
+      23,
+      22
+    ]
+  },
+  {
+    "file" : "cursor-3.png",
+    "hotspot" : [
+      12,
+      8
+    ],
+    "id" : 3,
+    "size" : [
+      32,
+      32
+    ]
+  }
+]

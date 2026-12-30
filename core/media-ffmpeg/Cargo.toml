@@ -1,0 +1,20 @@
+[package]
+name = "screenshark-media-ffmpeg"
+version.workspace = true
+edition.workspace = true
+description = "FFmpeg decoding and encoding for the ScreenShark export pipeline"
+license.workspace = true
+publish = false
+repository.workspace = true
+
+[lib]
+name = "screenshark_media_ffmpeg"
+
+[dependencies]
+screenshark-media = { path = "../media" }
+ffmpeg-next = { version = "8", default-features = false, features = ["codec", "format", "software-scaling", "software-resampling"] }
+
+[dev-dependencies]
+screenshark-core = { path = "../core" }
+screenshark-render = { path = "../render" }
+screenshark-raster = { path = "../raster" }

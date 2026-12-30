@@ -1,0 +1,37 @@
+[package]
+name = "screenshark-capture-macos"
+version.workspace = true
+edition.workspace = true
+description = "Recording on macOS: ScreenCaptureKit screen and audio, AVFoundation cameras, event taps"
+license.workspace = true
+publish = false
+repository.workspace = true
+
+[lib]
+name = "screenshark_capture_macos"
+
+# Everything is macOS-only; on other systems the crate is empty, so the workspace still builds
+# there.
+[target.'cfg(target_os = "macos")'.dependencies]
+screenshark-core = { path = "../../core/core" }
+screenshark-capture = { path = "../../core/capture" }
+screenshark-raster = { path = "../../core/raster" }
+screenshark-media = { path = "../../core/media" }
+block2 = "0.6"
+dispatch2 = "0.3"
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-core-foundation = "0.3"
+objc2-core-graphics = "0.3"
+objc2-core-media = "0.3"
+objc2-core-video = "0.3"
+objc2-core-audio-types = "0.3"
+objc2-av-foundation = { version = "0.3", features = ["objc2-core-media", "objc2-core-video"] }
+objc2-screen-capture-kit = "0.3"
+objc2-app-kit = "0.3"
+objc2-quartz-core = "0.3"
+objc2-application-services = "0.3"
+
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+screenshark-core = { path = "../../core/core" }
+screenshark-media-ffmpeg = { path = "../../core/media-ffmpeg" }
