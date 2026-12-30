@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://getscreenshark.com"><b>Website</b></a> ·
+  <a href="#features"><b>Features</b></a> ·
   <a href="#install"><b>Install</b></a> ·
   <a href="#quick-start"><b>Quick start</b></a> ·
   <a href="#use-it-with-your-ai-agent"><b>AI agents</b></a> ·
@@ -22,11 +23,26 @@
 yourself, script it, or let Claude Code, Cursor, Codex or another AI agent film and edit the
 demo for you.
 
-- **Zooms that follow the action.** Automatic zooms on clicks and typing, with a smoothed cursor.
-- **Edit by text.** Speech becomes a transcript on your computer; delete words, filler or long pauses and the video follows.
-- **Looks finished.** Backgrounds, rounded corners, shadows, captions, a webcam overlay, text and blur masks.
-- **Made for agents.** An [MCP](https://modelcontextprotocol.io) server and a skill that teaches agents to record a clean demo.
-- **Stays on your computer.** No account needed to record, edit or export MP4 and GIF.
+No account is needed to record, edit or export, and your recordings stay on your computer
+unless you share them.
+
+## Features
+
+| | |
+|---|---|
+| 🎯 **Automatic zooms** | Zooms in around your clicks and glides between them, with a smoothed cursor |
+| ⏸️ **No dead time** | Agents pause the recording while they think and resume before they act; pause and resume it yourself too |
+| ⏩ **Typing sped up** | Finds every stretch of typing and speeds it up, in one command |
+| ✂️ **Edit by transcript** | Speech to text on your computer; delete words and the video is cut to match |
+| 🤐 **Filler words and silences** | Cuts the ums and uhs, and shortens long pauses |
+| 💬 **Captions** | Styled captions on the video, and an `.srt` file if you want one |
+| 🎙️ **Clean audio** | Noise reduction and level voice, with no plugins |
+| 🙈 **Blur and highlight** | Hide anything private, or dim everything but what matters |
+| 🎨 **Finished look** | Backgrounds, padding, shadows, device frames, webcam overlay, text and keystrokes |
+| 🎬 **Export** | MP4 up to 4K at 60 fps, or GIF |
+| 🔗 **Share** | Upload and get a link anyone can watch (needs a ScreenShark account) |
+| ↩️ **Safe to experiment** | Every edit can be undone; the original recording isn't changed |
+| 🤖 **Built for AI agents** | An [MCP](https://modelcontextprotocol.io) server and a skill for Claude Code, Cursor, Codex and more |
 
 ## Install
 
